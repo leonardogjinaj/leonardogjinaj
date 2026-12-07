@@ -22,11 +22,14 @@ def esc(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def card(w, h, tag, status, title, desc, tags, demo, alt):
+def card(w, h, tag, status, title, desc, tags, demo, alt, subtitle=None):
+    top, gap, size = (126, 20, 14) if subtitle else (112, 22, 15)
     lines = "".join(
-        f'<text x="32" y="{112 + i * 22}" class="s" font-size="15" fill="{DESC}">{esc(l)}</text>'
+        f'<text x="32" y="{top + i * gap}" class="s" font-size="{size}" fill="{DESC}">{esc(l)}</text>'
         for i, l in enumerate(desc)
     )
+    if subtitle:
+        lines = f'<text x="32" y="100" class="m" font-size="12" letter-spacing="1" fill="{CYAN}">{esc(subtitle)}</text>' + lines
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(alt)}">
 <style>{STYLE}</style>
 <defs>
@@ -41,7 +44,7 @@ def card(w, h, tag, status, title, desc, tags, demo, alt):
 <text x="32" y="80" class="s" font-size="28" font-weight="700" fill="{TITLE}">{esc(title)}</text>
 {lines}
 <text x="32" y="{h - 30}" class="m" font-size="11.5" letter-spacing="2" fill="{LABEL}">{esc(tags)}</text>
-<circle cx="{w - 32 - len(status) * 8.6 - 8}" cy="38" r="3.5" fill="{GREEN}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
+<circle cx="{w - 32 - len(status) * 8.8 - 12}" cy="38" r="3.5" fill="{GREEN}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
 <text x="{w - 32}" y="42" text-anchor="end" class="m" font-size="11" letter-spacing="2" fill="{GREEN}" fill-opacity=".85">{esc(status)}</text>
 {demo}
 </svg>
@@ -196,7 +199,8 @@ def osm():
         600, 220, "03 / AGENTS", "AT ONAZA", "OSM",
         ["A terminal for running many AI", "agent sessions at once. Shows who", "needs you; survives reboots."],
         "RUST · TYPESCRIPT · CLAUDE CODE", "".join(out),
-        "OSM: a terminal and session manager for running many AI agent sessions at once.",
+        "OSM (Open Session Manager): a terminal for running many AI agent sessions at once.",
+        subtitle="Open Session Manager",
     )
 
 
