@@ -111,7 +111,7 @@ def half_demo_box():
     return 340, 58, 232, 128
 
 
-def voicetype():
+def besa():
     X, Y, DW, DH = half_demo_box()
     D = 8
     out = [screen(X, Y, DW, DH, "scr"), '<g clip-path="url(#scr)">']
@@ -152,10 +152,10 @@ def voicetype():
     )
     out.append("</g>")
     return card(
-        600, 220, "02 / VOICE", "PRIVATE · ACTIVE", "VoiceType",
-        ["Hands-free dictation for Linux.", "Knows when you're done talking", "and cleans up what you meant."],
+        600, 220, "02 / VOICE AGENT", "PRIVATE · ACTIVE", "Besa",
+        ["A voice agent for Linux, local or", "via API. Knows when you're done", "talking; dictates, chats, calls tools."],
         "PYTHON · QML · PARAKEET · OLLAMA", "".join(out),
-        "VoiceType: voice dictation for Linux with semantic end-of-turn detection.",
+        "Besa: a voice agent for Linux that runs locally or through an API, with semantic end-of-turn detection, conversation and tool calling.",
     )
 
 
@@ -346,7 +346,7 @@ if __name__ == "__main__":
     out = sys.argv[1]
     files = {
         "card-cursor-magic.svg": cursor_magic(),
-        "card-voicetype.svg": voicetype(),
+        "card-besa.svg": besa(),
         "card-osm.svg": osm(),
         "card-glass.svg": glass(),
         "card-lead-puller.svg": leads(),

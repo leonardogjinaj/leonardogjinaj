@@ -77,7 +77,7 @@ def stars():
     return "".join(out)
 
 
-WORDS = ["Cursor Magic", "VoiceType", "OSM", "Glass Theme"]
+WORDS = ["Cursor Magic", "Besa", "OSM", "Glass Theme"]
 
 
 def rotator():
