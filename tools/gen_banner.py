@@ -44,9 +44,9 @@ def globe():
 
 def rings():
     specs = [
-        (R + 34, 26, 14, "#7cf7ff", 7.0, 0),
-        (R + 58, 40, -28, "#b78cff", 11.0, 1),
-        (R + 20, 70, 62, "#ff7ad9", 9.0, 2),
+        (R + 34, 26, 14, "#ff2b3a", 7.0, 0),
+        (R + 58, 40, -28, "#c4142a", 11.0, 1),
+        (R + 20, 70, 62, "#ff6a4d", 9.0, 2),
     ]
     out = []
     for rx, ry, rot, col, dur, k in specs:
@@ -71,7 +71,7 @@ def stars():
         d = random.uniform(2.5, 6)
         b = random.uniform(0, d)
         out.append(
-            f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{r}" fill="#cfe6ff">'
+            f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{r}" fill="#ffd6d6">'
             f'<animate attributeName="opacity" values=".1;.8;.1" dur="{d:.1f}s" begin="-{b:.1f}s" repeatCount="indefinite"/></circle>'
         )
     return "".join(out)
@@ -98,7 +98,7 @@ def rotator():
             f'<g opacity="0"><animate attributeName="opacity" values="{";".join(vals_o)}" keyTimes="{";".join(map(str, kt))}" dur="{LOOP}s" repeatCount="indefinite"/>'
             f'<animateTransform attributeName="transform" type="translate" values="{";".join("0 " + v for v in vals_y)}" keyTimes="{";".join(map(str, kt))}" dur="{LOOP}s" repeatCount="indefinite"/>'
             f'<text x="236" y="262" class="mono word">{w}</text>'
-            f'<rect x="{240 + len(w) * 12.1:.0f}" y="245" width="11" height="22" fill="#7cf7ff" class="caret" opacity=".8"/></g>'
+            f'<rect x="{240 + len(w) * 12.1:.0f}" y="245" width="11" height="22" fill="#ff2b3a" class="caret" opacity=".8"/></g>'
         )
     return "".join(out)
 
@@ -145,7 +145,7 @@ def cursor():
     cx, cy = CLICK
     t0, t1 = 0.42 * LOOP, 0.58 * LOOP
     kt_r = f"0;{0.43:.2f};{0.52:.2f};1"
-    for d, col in ((0, "#7cf7ff"), (0.25, "#ff7ad9")):
+    for d, col in ((0, "#ff2b3a"), (0.25, "#ff6a4d")):
         out.append(
             f'<circle cx="{cx}" cy="{cy}" fill="none" stroke="{col}" stroke-width="2" opacity="0">'
             f'<animate attributeName="r" values="0;0;44;44" keyTimes="{kt_r}" dur="{LOOP}s" begin="{d}s" repeatCount="indefinite"/>'
@@ -156,7 +156,7 @@ def cursor():
         f'<g filter="url(#glow)"><g>'
         f'<animateMotion dur="{LOOP}s" repeatCount="indefinite" keyPoints="{kp}" keyTimes="{kt}" calcMode="spline" keySplines=".45 0 .25 1;0 0 1 1;.6 0 .4 1"><mpath href="#cpath"/></animateMotion>'
         f'<g><animateTransform attributeName="transform" type="scale" values="1;1;.82;1;1" keyTimes="0;.42;.44;.47;1" dur="{LOOP}s" repeatCount="indefinite"/>'
-        f'<path d="{arrow}" fill="#fff" stroke="#0b0f1a" stroke-width="1.6" stroke-linejoin="round"/></g></g></g>'
+        f'<path d="{arrow}" fill="#fff" stroke="#050304" stroke-width="1.6" stroke-linejoin="round"/></g></g></g>'
     )
     return "".join(out)
 
@@ -164,27 +164,27 @@ def cursor():
 def svg():
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070a14"/><stop offset=".55" stop-color="#0c1022"/><stop offset="1" stop-color="#140b24"/></linearGradient>
-<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6b5cff" stop-opacity=".35"/><stop offset=".6" stop-color="#2ad1ff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-<radialGradient id="dotA"><stop offset="0" stop-color="#e8fbff"/><stop offset="1" stop-color="#7cf7ff"/></radialGradient>
-<radialGradient id="dotB"><stop offset="0" stop-color="#f4e8ff"/><stop offset="1" stop-color="#b78cff"/></radialGradient>
-<radialGradient id="trail"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#7cf7ff"/><stop offset="1" stop-color="#ff7ad9" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050304"/><stop offset=".55" stop-color="#0d0607"/><stop offset="1" stop-color="#1a0507"/></linearGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff1a2a" stop-opacity=".35"/><stop offset=".6" stop-color="#ff1f2f" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="dotA"><stop offset="0" stop-color="#ffe3e3"/><stop offset="1" stop-color="#ff2b3a"/></radialGradient>
+<radialGradient id="dotB"><stop offset="0" stop-color="#ffd0d0"/><stop offset="1" stop-color="#c4142a"/></radialGradient>
+<radialGradient id="trail"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ff2b3a"/><stop offset="1" stop-color="#ff6a4d" stop-opacity="0"/></radialGradient>
 <linearGradient id="name" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
-<stop offset="0" stop-color="#7cf7ff"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".65" stop-color="#b78cff"/><stop offset="1" stop-color="#ff7ad9"/>
+<stop offset="0" stop-color="#ff2b3a"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".65" stop-color="#c4142a"/><stop offset="1" stop-color="#ff6a4d"/>
 <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="6s" repeatCount="indefinite"/>
 </linearGradient>
 <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".015"/></linearGradient>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8fb4ff" stroke-opacity=".05"/></pattern>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ff4d5e" stroke-opacity=".05"/></pattern>
 <clipPath id="frame"><rect width="{W}" height="{H}" rx="22"/></clipPath>
 <style>
 .sans{{font-family:'Inter','Segoe UI','SF Pro Display',Helvetica,Arial,sans-serif}}
 .mono{{font-family:'JetBrains Mono','Fira Code','SF Mono',Consolas,monospace}}
 .title{{font-size:64px;font-weight:800;letter-spacing:-1.5px}}
-.sub{{font-size:21px;fill:#a9b6d6}}
-.label{{font-size:20px;fill:#5d6b8f}}
-.word{{font-size:20px;font-weight:700;fill:#7cf7ff}}
+.sub{{font-size:21px;fill:#c9b3b5}}
+.label{{font-size:20px;fill:#7d5d61}}
+.word{{font-size:20px;font-weight:700;fill:#ff2b3a}}
 .caret{{animation:blink 1s steps(1) infinite}}
 @keyframes blink{{50%{{opacity:0}}}}
 .rise{{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}}
@@ -203,7 +203,7 @@ def svg():
 <rect x="60" y="78" width="560" height="224" rx="18" fill="url(#glass)" stroke="#fff" stroke-opacity=".08"/>
 <g class="rise"><text x="92" y="128" class="mono label">~/leonardo $</text></g>
 <g class="rise2">
-<text x="88" y="196" class="sans title" fill="#7cf7ff" opacity=".35" filter="url(#soft)">Leonardo Gjinaj</text>
+<text x="88" y="196" class="sans title" fill="#ff2b3a" opacity=".35" filter="url(#soft)">Leonardo Gjinaj</text>
 <text x="88" y="196" class="sans title" fill="url(#name)">Leonardo Gjinaj</text>
 </g>
 <g class="rise3">
@@ -213,7 +213,7 @@ def svg():
 </g>
 {cursor()}
 </g>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="#9fb8ff" stroke-opacity=".12"/>
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="#ff5a66" stroke-opacity=".12"/>
 </svg>
 '''
 
