@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="Leonardo Gjinaj — making Linux desktops feel alive" width="100%"/></p>
+
 # Hi, I'm Leonardo 👋
 
 I build tools that make Linux desktops feel alive — mostly on KDE Plasma, mostly in C++, Rust, QML and TypeScript.
